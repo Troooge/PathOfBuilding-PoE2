@@ -911,7 +911,7 @@ end
 
 -- Generate a UUID for a skill
 function cacheSkillUUID(skill, env)
-	local strName = skill.activeEffect.grantedEffect.name:gsub("%s+", "") -- strip spaces
+	local strId = skill.activeEffect.grantedEffect.id -- names are shared by skills of the same gem, such as a Trap and its explosion
 	local strSlotName = (skill.socketGroup and skill.socketGroup.slot and skill.socketGroup.slot:upper() or "NO_SLOT"):gsub("%s+", "") -- strip spaces
 	local slotIndx = 1
 	local groupIdx = 1
@@ -934,7 +934,7 @@ function cacheSkillUUID(skill, env)
 	end
 
 	local weaponSet = skill.socketGroup and skill.socketGroup.usingSkillSet or env.weaponSet
-	return strName.."_"..strSlotName.."_"..tostring(slotIndx).."_"..tostring(groupIdx).."_WS"..tostring(weaponSet or 0)
+	return strId.."_"..strSlotName.."_"..tostring(slotIndx).."_"..tostring(groupIdx).."_WS"..tostring(weaponSet or 0)
 end
 
 -- Global Cache related
