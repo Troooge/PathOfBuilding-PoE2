@@ -793,6 +793,13 @@ return function(mod, flag, skill)
 ["warcry_empowers_per_X_monster_power"] = {
 	mod("WarcryPowerPer", "BASE", nil),
 },
+["base_warcry_echo_X_times"] = {
+	mod("DPS", "MORE", nil), -- Each Echo repeats the damage of the Warcry itself
+	mult = 100,
+},
+["support_echoing_cry_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
 ["display_this_skill_cooldown_does_not_recover_during_buff"] = {
 	flag("NoCooldownRecoveryInDuration"),
 },
